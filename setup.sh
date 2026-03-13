@@ -1,5 +1,5 @@
 #!/bin/bash
-# PAYKDEV Se
+# PAYKDE
 set -e
 
 echo "=== PAYKDEV Kurulum Scripti ==="

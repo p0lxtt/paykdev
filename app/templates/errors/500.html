@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="error-page">
+    <div class="error-code">500</div>
+    <div class="error-msg">Sunucu Hatası</div>
+    <p style="color:var(--text-muted); margin-bottom:2rem">Bir şeyler ters gitti. Lütfen daha sonra tekrar dene.</p>
+    <a href="{{ url_for('forum.index') }}" class="btn btn-primary">Ana Sayfaya Dön</a>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-layout">
+    <nav class="admin-nav">
+        <div class="admin-nav-title">🛡 Admin Panel</div>
+        <a href="{{ url_for('admin.users') }}" class="admin-nav-link active">👥 Kullanıcılar</a>
+    </nav>
+    <div class="admin-main">
+        <h1 class="page-title">Rütbe Değiştir: {{ user.username }}</h1>
+        <div class="form-card">
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="form-group">{{ form.rank_id.label(class="form-label") }}{{ form.rank_id(class="form-input") }}</div>
+                <div class="form-footer">
+                    {{ form.submit(class="btn btn-primary") }}
+                    <a href="{{ url_for('admin.users') }}" class="btn btn-ghost">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

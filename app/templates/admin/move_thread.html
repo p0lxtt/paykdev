@@ -1,0 +1,26 @@
+{% extends 'admin/index.html' %}
+{% block admin_content %}
+<div class="page-header">
+  <h1>📁 Thread Taşı</h1>
+</div>
+<div class="card" style="max-width:400px">
+  <div class="card-header"><h2>{{ thread.title[:60] }}</h2></div>
+  <div class="card-body">
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        <label class="form-label">Hedef Kategori</label>
+        <select name="category_id" class="form-control">
+          {% for value, label in form.category_id.choices %}
+          <option value="{{ value }}" {% if form.category_id.data == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="display:flex;gap:.75rem">
+        <button type="submit" class="btn btn-primary">Taşı</button>
+        <a href="{{ url_for('forum.thread', slug=thread.slug) }}" class="btn btn-ghost">İptal</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

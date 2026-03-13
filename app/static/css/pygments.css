@@ -1,0 +1,72 @@
+/* Pygments dark theme for PAYKDEV */
+.codehilite { background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 1rem; overflow-x: auto; margin: .75rem 0; }
+.codehilite pre { margin: 0; background: transparent; border: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: .84rem; line-height: 1.6; }
+.codehilite .hll { background-color: #1c2128; }
+.codehilite .c  { color: #8b949e; font-style: italic }
+.codehilite .err { color: #ff7b72 }
+.codehilite .k  { color: #ff7b72 }
+.codehilite .o  { color: #8b949e }
+.codehilite .cm { color: #8b949e; font-style: italic }
+.codehilite .cp { color: #bc8cff }
+.codehilite .c1 { color: #8b949e; font-style: italic }
+.codehilite .cs { color: #8b949e; font-style: italic }
+.codehilite .gd { color: #ffdcd7; background-color: #67060c }
+.codehilite .ge { font-style: italic }
+.codehilite .gr { color: #ff7b72 }
+.codehilite .gh { color: #79c0ff; font-weight: bold }
+.codehilite .gi { color: #aff5b4; background-color: #033a16 }
+.codehilite .go { color: #8b949e }
+.codehilite .gp { color: #8b949e; font-weight: bold }
+.codehilite .gs { font-weight: bold }
+.codehilite .gu { color: #79c0ff }
+.codehilite .gt { color: #ff7b72 }
+.codehilite .kc { color: #79c0ff }
+.codehilite .kd { color: #ff7b72 }
+.codehilite .kn { color: #ff7b72 }
+.codehilite .kp { color: #79c0ff }
+.codehilite .kr { color: #ff7b72 }
+.codehilite .kt { color: #79c0ff }
+.codehilite .ld { color: #96d0ff }
+.codehilite .m  { color: #79c0ff }
+.codehilite .s  { color: #a5d6ff }
+.codehilite .na { color: #79c0ff }
+.codehilite .nb { color: #e6edf3 }
+.codehilite .nc { color: #f0883e }
+.codehilite .no { color: #79c0ff }
+.codehilite .nd { color: #d2a8ff }
+.codehilite .ni { color: #e6edf3 }
+.codehilite .ne { color: #f0883e }
+.codehilite .nf { color: #d2a8ff }
+.codehilite .nl { color: #79c0ff }
+.codehilite .nn { color: #f0883e }
+.codehilite .nx { color: #e6edf3 }
+.codehilite .py { color: #e6edf3 }
+.codehilite .nt { color: #7ee787 }
+.codehilite .nv { color: #e6edf3 }
+.codehilite .ow { color: #ff7b72 }
+.codehilite .w  { color: #e6edf3 }
+.codehilite .mb { color: #79c0ff }
+.codehilite .mf { color: #79c0ff }
+.codehilite .mh { color: #79c0ff }
+.codehilite .mi { color: #79c0ff }
+.codehilite .mo { color: #79c0ff }
+.codehilite .sa { color: #a5d6ff }
+.codehilite .sb { color: #a5d6ff }
+.codehilite .sc { color: #a5d6ff }
+.codehilite .dl { color: #a5d6ff }
+.codehilite .sd { color: #a5d6ff }
+.codehilite .s2 { color: #a5d6ff }
+.codehilite .se { color: #a5d6ff }
+.codehilite .sh { color: #a5d6ff }
+.codehilite .si { color: #a5d6ff }
+.codehilite .sx { color: #a5d6ff }
+.codehilite .sr { color: #7ee787 }
+.codehilite .s1 { color: #a5d6ff }
+.codehilite .ss { color: #a5d6ff }
+.codehilite .bp { color: #e6edf3 }
+.codehilite .fm { color: #d2a8ff }
+.codehilite .vc { color: #e6edf3 }
+.codehilite .vg { color: #e6edf3 }
+.codehilite .vi { color: #e6edf3 }
+.codehilite .vm { color: #e6edf3 }
+.codehilite .il { color: #79c0ff }

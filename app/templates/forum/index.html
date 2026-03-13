@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="hero-bracket">[</span>PAYKDEV<span class="hero-bracket">]</span>
+        </h1>
+        <p class="hero-sub">Geliştirici topluluğuna hoş geldin. Kod yaz, paylaş, büyü.</p>
+        {% if not current_user.is_authenticated %}
+        <div class="hero-actions">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Topluluğa Katıl</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-lg">Giriş Yap</a>
+        </div>
+        {% endif %}
+    </div>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <span class="hs-num" id="statThreads" data-value="{{ stats.threads }}">{{ stats.threads }}</span>
+            <span class="hs-label">Thread</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hs-num" id="statPosts" data-value="{{ stats.posts }}">{{ stats.posts }}</span>
+            <span class="hs-label">Yanıt</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hs-num" id="statMembers" data-value="{{ stats.members }}">{{ stats.members }}</span>
+            <span class="hs-label">Üye</span>
+        </div>
+    </div>
+</div>
+
+<div class="index-layout">
+    <!-- Kategoriler -->
+    <div class="categories-col">
+        <h2 class="section-heading"><span class="sh-icon">📁</span> Kategoriler</h2>
+        <div class="category-grid">
+            {% for cat in categories %}
+            <a href="{{ url_for('forum.category', slug=cat.slug) }}"
+               class="category-card" style="--cat-color: {{ cat.color }}">
+                <div class="cat-header">
+                    <span class="cat-icon">{{ cat.icon }}</span>
+                    <div class="cat-info">
+                        <h3 class="cat-name">{{ cat.name }}</h3>
+                        <p class="cat-desc">{{ cat.description }}</p>
+                    </div>
+                </div>
+                <div class="cat-footer">
+                    <span>💬 {{ cat.thread_count }} thread</span>
+                    <span>✍ {{ cat.post_count }} yanıt</span>
+                    {% if cat.last_thread %}
+                    <span class="cat-last-thread">→ {{ cat.last_thread.title[:35] }}{% if cat.last_thread.title|length > 35 %}…{% endif %}</span>
+                    {% endif %}
+                </div>
+            </a>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>Henüz kategori yok.</p>
+                {% if current_user.is_authenticated and current_user.is_admin() %}
+                <a href="{{ url_for('admin.new_category') }}" class="btn btn-primary btn-sm" style="margin-top:.75rem">Kategori Oluştur</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Son Paylaşımlar -->
+    <div class="recent-col">
+        <h2 class="section-heading"><span class="sh-icon">⚡</span> Son Paylaşımlar</h2>
+        <div class="recent-list">
+            {% for thread in recent_threads %}
+            <div class="recent-item" style="--item-delay: {{ loop.index0 * 0.04 }}s">
+                <div class="recent-cat-dot" style="background:{{ thread.category.color }}"></div>
+                <div class="recent-body">
+                    <a href="{{ url_for('forum.thread', slug=thread.slug) }}" class="recent-title">{{ thread.title }}</a>
+                    <div class="recent-meta">
+                        <a href="{{ url_for('forum.category', slug=thread.category.slug) }}"
+                           class="recent-cat-link" style="color:{{ thread.category.color }}">
+                            {{ thread.category.icon }} {{ thread.category.name }}
+                        </a>
+                        <span class="recent-sep">·</span>
+                        <a href="{{ url_for('user.profile', username=thread.author.username) }}" class="recent-author">
+                            {% if thread.author.rank %}<span style="color:{{ thread.author.rank.color }}">{{ thread.author.rank.badge_icon }}</span> {% endif %}{{ thread.author.username }}
+                        </a>
+                        <span class="recent-sep">·</span>
+                        <span class="recent-date">{{ thread.created_at.strftime('%d.%m.%Y') }}</span>
+                    </div>
+                </div>
+                <div class="recent-counts">
+                    <span>💬 {{ thread.reply_count }}</span>
+                    <span>👁 {{ thread.view_count }}</span>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state"><p>Henüz paylaşım yok.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

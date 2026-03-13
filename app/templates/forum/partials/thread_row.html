@@ -1,0 +1,21 @@
+<div class="thread-row {% if t.is_pinned %}thread-pinned{% endif %} {% if t.is_locked %}thread-locked{% endif %}">
+  <div class="thread-main">
+    <div class="thread-badges">
+      {% if t.is_pinned %}<span class="badge badge-pin">📌 Sabit</span>{% endif %}
+      {% if t.is_locked %}<span class="badge badge-lock">🔒 Kilitli</span>{% endif %}
+    </div>
+    <a href="{{ url_for('forum.thread', slug=t.slug) }}" class="thread-title">{{ t.title }}</a>
+    <div class="thread-meta">
+      <span>
+        <a href="{{ url_for('user.profile', username=t.author.username) }}" style="color:{{ t.author.rank.color if t.author.rank else '#8b949e' }}">
+          {{ t.author.rank.badge_icon if t.author.rank else '◌' }} {{ t.author.username }}
+        </a>
+      </span>
+      <span class="sep">·</span>
+      <span>{{ t.created_at | timeago }}</span>
+    </div>
+  </div>
+  <div class="thread-stat">{{ t.reply_count }}</div>
+  <div class="thread-stat">{{ t.view_count }}</div>
+  <div class="thread-date">{{ t.updated_at | timeago }}</div>
+</div>

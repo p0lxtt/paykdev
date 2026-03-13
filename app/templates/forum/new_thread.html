@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div class="breadcrumb">
+        <a href="{{ url_for('forum.index') }}">Forum</a> <span class="bc-sep">›</span>
+        <a href="{{ url_for('forum.category', slug=category.slug) }}" style="color:{{ category.color }}">{{ category.name }}</a>
+    </div>
+    <h1 class="page-title">{{ title }}</h1>
+</div>
+<div class="form-card">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-input", placeholder="Başlık…") }}
+            {% if form.title.errors %}<div class="form-error">{{ form.title.errors[0] }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.content.label(class="form-label") }}
+            {{ form.content(class="form-textarea", rows=12, placeholder="Markdown desteklenir…") }}
+            {% if form.content.errors %}<div class="form-error">{{ form.content.errors[0] }}</div>{% endif %}
+        </div>
+        <div class="form-footer">
+            <span class="markdown-hint">Markdown · **bold** · `code` · ```lang kod bloku```</span>
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Arama{% if q %}: <span class="search-q">{{ q }}</span>{% endif %}</h1>
+</div>
+<form method="GET" class="search-form-big">
+    <input type="text" name="q" value="{{ q }}" class="form-input" placeholder="Arama…" autofocus>
+    <button type="submit" class="btn btn-primary">Ara</button>
+</form>
+{% if results %}
+<div class="thread-list">
+    {% for thread in results.items %}
+    <div class="thread-item">
+        <div class="thread-body">
+            <a href="{{ url_for('forum.thread', slug=thread.slug) }}" class="thread-title">{{ thread.title }}</a>
+            <div class="thread-info">
+                <a href="{{ url_for('forum.category', slug=thread.category.slug) }}" class="cat-link" style="color:{{ thread.category.color }}">
+                    {{ thread.category.icon }} {{ thread.category.name }}
+                </a>
+                <span class="sep">·</span>
+                <a href="{{ url_for('user.profile', username=thread.author.username) }}">{{ thread.author.username }}</a>
+                <span class="sep">·</span>
+                <span>{{ thread.created_at.strftime('%d.%m.%Y') }}</span>
+            </div>
+        </div>
+        <div class="thread-stats">
+            <span class="stat-item">💬 {{ thread.reply_count }}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% elif q %}
+<div class="empty-state">
+    <p>"{{ q }}" için sonuç bulunamadı.</p>
+</div>
+{% endif %}
+{% endblock %}

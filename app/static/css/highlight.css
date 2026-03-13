@@ -1,0 +1,53 @@
+/* Pygments Dark Theme for PAYKDEV */
+.highlight { background: #161b22 !important; }
+.highlight .hll { background-color: #21262d }
+.highlight .c  { color: #8b949e; font-style: italic }
+.highlight .k  { color: #ff7b72 }
+.highlight .n  { color: #e6edf3 }
+.highlight .o  { color: #ff7b72}
+.highlight .cm { color: #8b949e; font-style: italic }
+.highlight .cp { color: #79c0ff }
+.highlight .cs { color: #8b949e }
+.highlight .gd { color: #ffa198; background-color: #490202 }
+.highlight .ge { font-style: italic }
+.highlight .gr { color: #ffa198 }
+.highlight .gh { color: #79c0ff; font-weight: bold }
+.highlight .gi { color: #56d364; background-color: #04260f }
+.highlight .go { color: #8b949e }
+.highlight .gp { color: #8b949e }
+.highlight .gs { font-weight: bold }
+.highlight .gu { color: #79c0ff }
+.highlight .gt { color: #ffa198 }
+.highlight .kc { color: #79c0ff }
+.highlight .kd { color: #ff7b72 }
+.highlight .kn { color: #ff7b72 }
+.highlight .kp { color: #79c0ff }
+.highlight .kr { color: #ff7b72 }
+.highlight .kt { color: #ffa657 }
+.highlight .ld { color: #79c0ff }
+.highlight .m  { color: #79c0ff }
+.highlight .s  { color: #a5d6ff }
+.highlight .na { color: #79c0ff }
+.highlight .nb { color: #79c0ff }
+.highlight .nc { color: #ffa657 }
+.highlight .no { color: #79c0ff }
+.highlight .nd { color: #d2a8ff }
+.highlight .ni { color: #e6edf3 }
+.highlight .ne { color: #ffa657 }
+.highlight .nf { color: #d2a8ff }
+.highlight .nl { color: #79c0ff }
+.highlight .nn { color: #ffa657 }
+.highlight .nx { color: #e6edf3 }
+.highlight .py { color: #e6edf3 }
+.highlight .nt { color: #7ee787 }
+.highlight .nv { color: #79c0ff }
+.highlight .ow { color: #ff7b72 }
+.highlight .w  { color: #e6edf3 }
+.highlight .mf,.highlight .mi,.highlight .mo { color: #79c0ff }
+.highlight .sb,.highlight .sc,.highlight .sd,.highlight .s2,.highlight .se { color: #a5d6ff }
+.highlight .si { color: #a5d6ff }
+.highlight .sx { color: #a5d6ff }
+.highlight .sr { color: #79c0ff }
+.highlight .s1 { color: #a5d6ff }
+.highlight .ss { color: #a5d6ff }
+.highlight .vc,.highlight .vg,.highlight .vi { color: #79c0ff }

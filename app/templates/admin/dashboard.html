@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-layout">
+    <nav class="admin-nav">
+        <div class="admin-nav-title">🛡 Admin Panel</div>
+        <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link">📊 Dashboard</a>
+        <a href="{{ url_for('admin.users') }}" class="admin-nav-link">👥 Kullanıcılar</a>
+        <a href="{{ url_for('admin.categories') }}" class="admin-nav-link">📁 Kategoriler</a>
+        <a href="{{ url_for('admin.threads') }}" class="admin-nav-link">💬 Threadler</a>
+    </nav>
+    <div class="admin-main">
+        <h1 class="page-title">Dashboard</h1>
+        <div class="stats-grid">
+            <div class="stat-card"><span class="stat-num-lg">{{ stats.users }}</span><span>Üye</span></div>
+            <div class="stat-card"><span class="stat-num-lg">{{ stats.threads }}</span><span>Thread</span></div>
+            <div class="stat-card"><span class="stat-num-lg">{{ stats.posts }}</span><span>Post</span></div>
+            <div class="stat-card"><span class="stat-num-lg">{{ stats.categories }}</span><span>Kategori</span></div>
+            <div class="stat-card stat-warn"><span class="stat-num-lg">{{ stats.banned }}</span><span>Banlı</span></div>
+        </div>
+        <div class="admin-two-col">
+            <section>
+                <h3 class="section-title">Son Üyeler</h3>
+                <table class="admin-table">
+                    <tr><th>Kullanıcı</th><th>Tarih</th></tr>
+                    {% for u in recent_users %}
+                    <tr>
+                        <td><a href="{{ url_for('user.profile', username=u.username) }}">{{ u.username }}</a></td>
+                        <td>{{ u.joined_at.strftime('%d.%m.%Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </section>
+            <section>
+                <h3 class="section-title">Son Threadler</h3>
+                <table class="admin-table">
+                    <tr><th>Başlık</th><th>Tarih</th></tr>
+                    {% for t in recent_threads %}
+                    <tr>
+                        <td><a href="{{ url_for('forum.thread', slug=t.slug) }}">{{ t.title[:40] }}</a></td>
+                        <td>{{ t.created_at.strftime('%d.%m.%Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

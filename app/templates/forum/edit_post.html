@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Yanıt Düzenle</h1>
+</div>
+<div class="form-card">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.content.label(class="form-label") }}
+            {{ form.content(class="form-textarea", rows=8) }}
+            {% if form.content.errors %}<div class="form-error">{{ form.content.errors[0] }}</div>{% endif %}
+        </div>
+        <div class="form-footer">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('forum.thread', slug=post.thread.slug) }}" class="btn btn-ghost">İptal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

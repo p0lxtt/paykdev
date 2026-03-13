@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-layout">
+    <nav class="admin-nav">
+        <div class="admin-nav-title">🛡 Admin Panel</div>
+        <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link">📊 Dashboard</a>
+        <a href="{{ url_for('admin.users') }}" class="admin-nav-link active">👥 Kullanıcılar</a>
+        <a href="{{ url_for('admin.categories') }}" class="admin-nav-link">📁 Kategoriler</a>
+        <a href="{{ url_for('admin.threads') }}" class="admin-nav-link">💬 Threadler</a>
+    </nav>
+    <div class="admin-main">
+        <h1 class="page-title">Kullanıcılar</h1>
+        <table class="admin-table admin-table-full">
+            <thead><tr><th>Kullanıcı</th><th>E-posta</th><th>Rütbe</th><th>Post</th><th>Durum</th><th>İşlem</th></tr></thead>
+            <tbody>
+            {% for u in users.items %}
+            <tr class="{% if u.is_banned %}row-banned{% endif %}">
+                <td><a href="{{ url_for('user.profile', username=u.username) }}">{{ u.username }}</a></td>
+                <td>{{ u.email }}</td>
+                <td>{% if u.rank %}<span style="color:{{ u.rank.color }}">{{ u.rank.badge_icon }} {{ u.rank.name }}</span>{% endif %}</td>
+                <td>{{ u.post_count }}</td>
+                <td>{% if u.is_banned %}<span class="badge-banned">Banlı</span>{% else %}<span class="badge-active">Aktif</span>{% endif %}</td>
+                <td class="admin-actions">
+                    <a href="{{ url_for('admin.change_rank', user_id=u.id) }}" class="btn btn-ghost btn-xs">Rütbe</a>
+                    {% if u.is_banned %}
+                    <form method="POST" action="{{ url_for('admin.unban_user', user_id=u.id) }}" style="display:inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-success btn-xs">Banı Kaldır</button>
+                    </form>
+                    {% else %}
+                    <a href="{{ url_for('admin.ban_user', user_id=u.id) }}" class="btn btn-danger btn-xs">Banla</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if users.pages > 1 %}
+        <div class="pagination">
+            {% for p in users.iter_pages() %}{% if p %}
+            <a href="{{ url_for('admin.users', page=p) }}" class="page-btn {% if p == users.page %}page-btn-active{% endif %}">{{ p }}</a>
+            {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

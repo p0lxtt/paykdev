@@ -1,0 +1,24 @@
+[Unit]
+Description=PAYKDEV Forum (Gunicorn)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+RuntimeDirectory=gunicorn
+WorkingDirectory=/var/www/paykdev
+EnvironmentFile=/var/www/paykdev/.env
+ExecStart=/var/www/paykdev/venv/bin/gunicorn \
+    --config /var/www/paykdev/gunicorn.conf.py \
+    wsgi:app
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

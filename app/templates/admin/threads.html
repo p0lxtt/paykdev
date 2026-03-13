@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-layout">
+    <nav class="admin-nav">
+        <div class="admin-nav-title">🛡 Admin Panel</div>
+        <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link">📊 Dashboard</a>
+        <a href="{{ url_for('admin.users') }}" class="admin-nav-link">👥 Kullanıcılar</a>
+        <a href="{{ url_for('admin.categories') }}" class="admin-nav-link">📁 Kategoriler</a>
+        <a href="{{ url_for('admin.threads') }}" class="admin-nav-link active">💬 Threadler</a>
+    </nav>
+    <div class="admin-main">
+        <h1 class="page-title">Threadler</h1>
+        <table class="admin-table admin-table-full">
+            <thead><tr><th>Başlık</th><th>Yazar</th><th>Kategori</th><th>Durum</th><th>İşlem</th></tr></thead>
+            <tbody>
+            {% for t in threads.items %}
+            <tr>
+                <td><a href="{{ url_for('forum.thread', slug=t.slug) }}">{{ t.title[:50] }}</a></td>
+                <td><a href="{{ url_for('user.profile', username=t.author.username) }}">{{ t.author.username }}</a></td>
+                <td><a href="{{ url_for('forum.category', slug=t.category.slug) }}" style="color:{{ t.category.color }}">{{ t.category.name }}</a></td>
+                <td>
+                    {% if t.is_pinned %}<span class="badge badge-pin" style="font-size:.7rem">📌</span>{% endif %}
+                    {% if t.is_locked %}<span class="badge badge-lock" style="font-size:.7rem">🔒</span>{% endif %}
+                </td>
+                <td class="admin-actions">
+                    <form method="POST" action="{{ url_for('admin.pin_thread', thread_id=t.id) }}" style="display:inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-ghost btn-xs">📌</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin.lock_thread', thread_id=t.id) }}" style="display:inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-ghost btn-xs">🔒</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin.delete_thread', thread_id=t.id) }}" style="display:inline"
+                          onsubmit="return confirm('Thread silinsin mi?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-danger btn-xs">🗑</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

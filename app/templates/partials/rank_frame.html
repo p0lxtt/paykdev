@@ -1,0 +1,18 @@
+{% macro rank_frame(user, size=56) %}
+{%- set rname = user.rank.name if user.rank else 'Yeni Üye' -%}
+{%- set fmap = {
+  'Yeni Üye':  'frame-yeni',
+  'Üye':       'frame-uye',
+  'Aktif Üye': 'frame-aktif',
+  'Süper Üye': 'frame-super',
+  'Elite':     'frame-elite',
+  'Admin':     'frame-admin',
+  'Kurucu':    'frame-kurucu'
+} -%}
+{%- set fclass = fmap.get(rname, 'frame-yeni') -%}
+<div class="rank-frame {{ fclass }}" style="width:{{ size + 10 }}px;height:{{ size + 10 }}px;">
+    <img src="{{ user.get_avatar() }}"
+         style="width:{{ size }}px;height:{{ size }}px;"
+         alt="{{ user.username }}">
+</div>
+{% endmacro %}

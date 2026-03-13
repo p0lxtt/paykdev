@@ -1,0 +1,72 @@
+{% from 'partials/rank_frame.html' import rank_frame %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="profile-layout">
+    <div class="profile-sidebar">
+        <div class="profile-card">
+            <div style="display:flex;justify-content:center;margin-bottom:.85rem;">
+                {{ rank_frame(user, size=88) }}
+            </div>
+            <h2 class="profile-name">{{ user.username }}</h2>
+            {% if user.rank %}
+            <span class="profile-rank" style="color:{{ user.rank.color }};border-color:{{ user.rank.color }}">
+                {{ user.rank.badge_icon }} {{ user.rank.name }}
+            </span>
+            {% endif %}
+            {% if user.bio %}<p class="profile-bio">{{ user.bio }}</p>{% endif %}
+            <div class="profile-meta">
+                {% if user.location %}<span>📍 {{ user.location }}</span>{% endif %}
+                {% if user.website %}<span>🔗 <a href="{{ user.website }}" target="_blank" rel="noopener">{{ user.website }}</a></span>{% endif %}
+                <span>📅 {{ user.joined_at.strftime('%B %Y') }}</span>
+            </div>
+            <div class="profile-stats-grid">
+                <div class="profile-stat">
+                    <span class="stat-num">{{ user.post_count }}</span>
+                    <span class="stat-label">Post</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="stat-num">{{ user.threads.count() }}</span>
+                    <span class="stat-label">Thread</span>
+                </div>
+            </div>
+            {% if current_user.is_authenticated and current_user.id == user.id %}
+            <a href="{{ url_for('user.settings') }}" class="btn btn-ghost btn-full btn-sm">⚙ Profili Düzenle</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="profile-main">
+        {% if recent_threads %}
+        <section class="profile-section">
+            <h3 class="section-title">Son Threadler</h3>
+            <div class="thread-list-compact">
+                {% for t in recent_threads %}
+                <div class="compact-thread">
+                    <a href="{{ url_for('forum.thread', slug=t.slug) }}" class="thread-title-sm">{{ t.title }}</a>
+                    <div class="compact-meta">
+                        <a href="{{ url_for('forum.category', slug=t.category.slug) }}" style="color:{{ t.category.color }}">{{ t.category.name }}</a>
+                        · {{ t.created_at.strftime('%d.%m.%Y') }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+        {% if recent_posts %}
+        <section class="profile-section">
+            <h3 class="section-title">Son Yanıtlar</h3>
+            <div class="thread-list-compact">
+                {% for p in recent_posts %}
+                <div class="compact-thread">
+                    <a href="{{ url_for('forum.thread', slug=p.thread.slug) }}#post-{{ p.id }}" class="thread-title-sm">
+                        ↩ {{ p.thread.title }}
+                    </a>
+                    <div class="compact-meta compact-post-preview">{{ p.content[:120] }}{% if p.content|length > 120 %}…{% endif %}</div>
+                    <div class="compact-meta">{{ p.created_at.strftime('%d.%m.%Y') }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ title + ' — ' if title else '' }}PAYKDEV{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/highlight.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('forum.index') }}" class="nav-logo">
+            <span class="logo-bracket">[</span>PAYKDEV<span class="logo-bracket">]</span>
+        </a>
+        <div class="nav-cats">
+            {% for cat in nav_categories %}
+            <a href="{{ url_for('forum.category', slug=cat.slug) }}" class="nav-cat-link" style="color: {{ cat.color }}">
+                {{ cat.icon }} {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+        <form class="nav-search" action="{{ url_for('forum.search') }}" method="GET">
+            <input type="text" name="q" placeholder="Ara..." class="search-input" value="{{ request.args.get('q','') }}" autocomplete="off">
+            <button type="submit" class="search-btn">⌕</button>
+        </form>
+        <div class="nav-user">
+            {% if current_user.is_authenticated %}
+            <div class="user-menu">
+                <button class="user-menu-btn" type="button">
+                    <img src="{{ current_user.get_avatar() }}" class="nav-avatar" alt="{{ current_user.username }}">
+                    <span>{{ current_user.username }}</span>
+                    <span class="rank-badge" style="color:{{ current_user.rank.color if current_user.rank else '#8b949e' }}">
+                        {{ current_user.rank.badge_icon if current_user.rank else '○' }}
+                    </span>
+                </button>
+                <div class="user-dropdown">
+                    <a href="{{ url_for('user.profile', username=current_user.username) }}">👤 Profil</a>
+                    <a href="{{ url_for('user.settings') }}">⚙ Ayarlar</a>
+                    {% if current_user.is_authenticated and current_user.is_admin() %}
+                    <a href="{{ url_for('admin.dashboard') }}" class="admin-link">🛡 Admin Panel</a>
+                    {% endif %}
+                    <hr class="dropdown-divider">
+                    <a href="{{ url_for('auth.logout') }}" class="logout-link">⏻ Çıkış</a>
+                </div>
+            </div>
+            {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-sm">Giriş</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Kayıt Ol</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<main class="main-content">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for cat, msg in messages %}
+            <div class="flash flash-{{ cat }}">{{ msg }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="footer-logo">[PAYKDEV]</span>
+                <p>Yazılımcı topluluğuna hoş geldin. Kod yaz, paylaş, öğren, büyü.</p>
+            </div>
+            <div class="footer-legal">
+                <div class="footer-legal-title">Yasal Uyarı</div>
+                <div class="footer-legal-text">
+                    <p>paykdev.com.tr 2026 yılında kurulmuş yazılımcı topluluğudur. Bünyesinde birçok profesyonel yazılımcı bulundurmaktadır. Paylaşılan yazılımların paykdev.com.tr ile bir alakası olmayıp, paykdev.com.tr yasalara göre sadece <em>"yer sağlayıcı"</em> olarak hizmet etmektedir.</p>
+                    <p><strong>5651 kanununda belirtildiği gibi;</strong> <em>"Yer sağlayıcının yer sağladığı içeriği kontrol etme veya hukuka aykırı bir faaliyetin söz konusu olup olmadığını araştırmakla yükümlü değildir."</em></p>
+                    <p>Ayrıyeten aynı maddenin devamında <em>"yer sağlayıcının, yer sağladığı hukuka aykırı içeriğin kanunen belirli suçları içermesi halinde yer sağlayıcının haberdar edilmesi hâlinde bu içeriği yayından çıkarmakla yükümlüdür."</em> sözleri yer almaktadır.</p>
+                    <p>Eğer ürününüzün ya da programınızın sitemiz aracılığıyla kötüye kullanıldığını düşünüyorsanız lütfen <strong>"İletişim"</strong> sekmesinden bizlere ulaşın.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-copy">© 2026 paykdev.com.tr — Tüm hakları saklıdır.</span>
+            <div class="footer-links">
+                <a href="#">İletişim</a>
+                <a href="#">Kurallar</a>
+                <a href="#">Gizlilik</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

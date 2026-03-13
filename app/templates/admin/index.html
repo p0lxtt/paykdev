@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <h3>Admin Panel</h3>
+    <a href="{{ url_for('admin.index') }}" class="admin-nav-link {% if request.endpoint == 'admin.index' %}active{% endif %}">📊 Genel Bakış</a>
+    <h3 style="margin-top:.75rem">Yönetim</h3>
+    <a href="{{ url_for('admin.users') }}" class="admin-nav-link {% if 'user' in request.endpoint %}active{% endif %}">👥 Kullanıcılar</a>
+    <a href="{{ url_for('admin.categories') }}" class="admin-nav-link {% if 'categor' in request.endpoint %}active{% endif %}">📁 Kategoriler</a>
+    <a href="{{ url_for('admin.threads') }}" class="admin-nav-link {% if request.endpoint == 'admin.threads' %}active{% endif %}">💬 Threadler</a>
+    <hr style="border:none;border-top:1px solid var(--border);margin:.5rem 0">
+    <a href="{{ url_for('forum.index') }}" class="admin-nav-link">← Foruma Dön</a>
+  </aside>
+
+  <div>
+    {% block admin_content %}
+    <!-- Dashboard -->
+    <div class="page-header">
+      <h1>⚡ Admin Paneli</h1>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-val" style="color:var(--accent-blue)">{{ stats.users }}</span>
+        <span class="stat-lbl">Toplam Üye</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val" style="color:var(--accent-green)">{{ stats.threads }}</span>
+        <span class="stat-lbl">Thread</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val" style="color:var(--accent-purple)">{{ stats.posts }}</span>
+        <span class="stat-lbl">Post</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val" style="color:var(--accent-orange)">{{ stats.categories }}</span>
+        <span class="stat-lbl">Kategori</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val" style="color:var(--accent-red)">{{ stats.banned }}</span>
+        <span class="stat-lbl">Banlı Üye</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div class="card">
+        <div class="card-header"><h2>Son Üyeler</h2></div>
+        <div class="card-body" style="padding:0">
+          {% for u in recent_users %}
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;border-bottom:1px solid var(--border-muted)">
+            <img src="{{ u.get_avatar_url() }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover">
+            <div>
+              <a href="{{ url_for('user.profile', username=u.username) }}" style="font-size:.875rem;color:var(--text-primary)">{{ u.username }}</a>
+              <div style="font-size:.72rem;color:var(--text-muted);font-family:var(--font-mono)">{{ u.joined_at | timeago }}</div>
+            </div>
+            {% if u.rank %}
+            <span class="user-rank" style="margin-left:auto;font-size:.7rem;color:{{ u.rank.color }};border-color:{{ u.rank.color }}">{{ u.rank.badge_icon }}</span>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Son Threadler</h2></div>
+        <div class="card-body" style="padding:0">
+          {% for t in recent_threads %}
+          <div style="padding:.65rem 1rem;border-bottom:1px solid var(--border-muted)">
+            <a href="{{ url_for('forum.thread', slug=t.slug) }}" style="font-size:.875rem;color:var(--text-primary)">{{ t.title[:60] }}{% if t.title|length > 60 %}…{% endif %}</a>
+            <div style="font-size:.72rem;color:var(--text-muted);font-family:var(--font-mono);margin-top:.15rem">{{ t.created_at | timeago }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endblock %}
+  </div>
+</div>
+{% endblock %}

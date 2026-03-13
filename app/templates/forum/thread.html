@@ -1,0 +1,144 @@
+{% from 'partials/rank_frame.html' import rank_frame %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="breadcrumb">
+    <a href="{{ url_for('forum.index') }}">Forum</a>
+    <span class="bc-sep">›</span>
+    <a href="{{ url_for('forum.category', slug=thread.category.slug) }}" style="color:{{ thread.category.color }}">
+        {{ thread.category.icon }} {{ thread.category.name }}
+    </a>
+    <span class="bc-sep">›</span>
+    <span>{{ thread.title[:50] }}{% if thread.title|length > 50 %}…{% endif %}</span>
+</div>
+
+<div class="thread-header">
+    <div class="thread-badges">
+        {% if thread.is_pinned %}<span class="badge badge-pin">📌 Sabitli</span>{% endif %}
+        {% if thread.is_locked %}<span class="badge badge-lock">🔒 Kilitli</span>{% endif %}
+    </div>
+    <h1 class="thread-title-lg">{{ thread.title }}</h1>
+    <div class="thread-header-actions">
+        {% if current_user.is_authenticated and (current_user.id == thread.user_id or current_user.is_admin()) %}
+        <a href="{{ url_for('forum.edit_thread', slug=thread.slug) }}" class="btn btn-ghost btn-sm">✏ Düzenle</a>
+        <form method="POST" action="{{ url_for('forum.delete_thread', slug=thread.slug) }}" style="display:inline"
+              onsubmit="return confirm('Thread silinsin mi?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-danger btn-sm">🗑 Sil</button>
+        </form>
+        {% endif %}
+        {% if current_user.is_authenticated and current_user.is_admin() %}
+        <form method="POST" action="{{ url_for('admin.pin_thread', thread_id=thread.id) }}" style="display:inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-ghost btn-sm">{{ '📌 Sabiti Kaldır' if thread.is_pinned else '📌 Sabitle' }}</button>
+        </form>
+        <form method="POST" action="{{ url_for('admin.lock_thread', thread_id=thread.id) }}" style="display:inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-ghost btn-sm">{{ '🔓 Kilidi Aç' if thread.is_locked else '🔒 Kilitle' }}</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Orijinal post -->
+<div class="post-card post-op" id="post-0">
+    <div class="post-sidebar">
+        {{ rank_frame(thread.author, size=56) }}
+        <a href="{{ url_for('user.profile', username=thread.author.username) }}" class="post-username">{{ thread.author.username }}</a>
+        {% if thread.author.rank %}
+        <span class="post-rank" style="color:{{ thread.author.rank.color }}">
+            {{ thread.author.rank.badge_icon }} {{ thread.author.rank.name }}
+        </span>
+        {% endif %}
+        <span class="post-count">{{ thread.author.post_count }} post</span>
+    </div>
+    <div class="post-content-wrap">
+        <div class="post-date">{{ thread.created_at.strftime('%d.%m.%Y %H:%M') }}</div>
+        <div class="post-content markdown-body">{{ thread.content | markdown }}</div>
+    </div>
+</div>
+
+{% if posts.items %}
+<div class="replies-header">
+    <h3>Yanıtlar <span class="reply-count">{{ thread.reply_count }}</span></h3>
+</div>
+{% endif %}
+
+{% for post in posts.items %}
+<div class="post-card" id="post-{{ post.id }}">
+    <div class="post-sidebar">
+        {{ rank_frame(post.author, size=56) }}
+        <a href="{{ url_for('user.profile', username=post.author.username) }}" class="post-username">{{ post.author.username }}</a>
+        {% if post.author.rank %}
+        <span class="post-rank" style="color:{{ post.author.rank.color }}">
+            {{ post.author.rank.badge_icon }} {{ post.author.rank.name }}
+        </span>
+        {% endif %}
+        <span class="post-count">{{ post.author.post_count }} post</span>
+    </div>
+    <div class="post-content-wrap">
+        <div class="post-date">
+            {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
+            {% if post.updated_at != post.created_at %}
+            <span class="post-edited">(düzenlendi)</span>
+            {% endif %}
+        </div>
+        <div class="post-content markdown-body">{{ post.content | markdown }}</div>
+        {% if current_user.is_authenticated and (current_user.id == post.user_id or current_user.is_admin()) %}
+        <div class="post-actions">
+            <a href="{{ url_for('forum.edit_post', post_id=post.id) }}" class="btn btn-ghost btn-xs">✏ Düzenle</a>
+            <form method="POST" action="{{ url_for('forum.delete_post', post_id=post.id) }}" style="display:inline"
+                  onsubmit="return confirm('Yanıt silinsin mi?')">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-danger btn-xs">🗑</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+{% if posts.pages > 1 %}
+<div class="pagination">
+    {% if posts.has_prev %}
+    <a href="{{ url_for('forum.thread', slug=thread.slug, page=posts.prev_num) }}" class="page-btn">‹</a>
+    {% endif %}
+    {% for p in posts.iter_pages() %}
+        {% if p %}
+        <a href="{{ url_for('forum.thread', slug=thread.slug, page=p) }}"
+           class="page-btn {% if p == posts.page %}page-btn-active{% endif %}">{{ p }}</a>
+        {% else %}
+        <span class="page-ellipsis">…</span>
+        {% endif %}
+    {% endfor %}
+    {% if posts.has_next %}
+    <a href="{{ url_for('forum.thread', slug=thread.slug, page=posts.next_num) }}" class="page-btn">›</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% if current_user.is_authenticated and not thread.is_locked %}
+<div class="reply-form-wrap" id="reply">
+    <h3 class="reply-form-title">Yanıtla</h3>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.content(class="form-textarea", rows=6, placeholder="Markdown desteklenir…") }}
+            {% if form.content.errors %}
+            <div class="form-error">{{ form.content.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="form-footer">
+            <span class="markdown-hint">Markdown desteklenir · `kod` · **kalın** · *italik*</span>
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+</div>
+{% elif thread.is_locked %}
+<div class="locked-notice">🔒 Bu thread kilitlenmiş, yanıt yazılamaz.</div>
+{% elif not current_user.is_authenticated %}
+<div class="login-notice">
+    <a href="{{ url_for('auth.login') }}">Giriş yap</a> veya
+    <a href="{{ url_for('auth.register') }}">kayıt ol</a> ve yanıtla.
+</div>
+{% endif %}
+{% endblock %}
